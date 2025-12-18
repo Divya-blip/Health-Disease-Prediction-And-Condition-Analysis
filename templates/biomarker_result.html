@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your biomarker analysis results from MediPredict">
+    <title>Biomarker Results - MediPredict</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">⚕</div>
+                MediPredict
+            </a>
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/symptom-checker" class="nav-link">Symptom Checker</a></li>
+                <li><a href="/biomarker-form" class="nav-link">Lab Analysis</a></li>
+                <li><a href="/profile" class="nav-link">Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Results Content -->
+    <div class="page-wrapper">
+        <div class="content-wrapper">
+            <div class="container">
+                <!-- Header -->
+                <div class="text-center" style="margin-bottom: 3rem;">
+                    <div
+                        style="display: inline-block; background: rgba(79, 172, 254, 0.1); padding: 0.5rem 1.5rem; border-radius: 100px; margin-bottom: 1rem; border: 1px solid rgba(79, 172, 254, 0.3);">
+                        <span style="color: var(--success-color); font-weight: 600;">🧬 Analysis Complete</span>
+                    </div>
+                    <h1>Biomarker Analysis Results</h1>
+                    <p style="font-size: 1.125rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto;">
+                        Your lab report has been analyzed. Review the findings below.
+                    </p>
+                </div>
+
+                <div style="max-width: 1200px; margin: 0 auto;">
+                    <!-- Overall Health Status -->
+                    <div class="card"
+                        style="text-align: center; background: var(--success-gradient); margin-bottom: 2rem;">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">✓</div>
+                        <h2 style="color: white; margin-bottom: 1rem;" id="health-status-title">Good Health Progress
+                        </h2>
+                        <p style="color: rgba(255, 255, 255, 0.9); font-size: 1.125rem; margin: 0; max-width: 700px; margin-left: auto; margin-right: auto;"
+                            id="health-status-message">
+                            Your biomarkers show positive trends. Continue with your current health regimen.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-3" style="align-items: start;">
+                        <!-- Biomarker Breakdown -->
+                        <div style="grid-column: span 2;">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Biomarker Breakdown</h3>
+                                    <p class="card-subtitle">Detailed analysis of each biomarker</p>
+                                </div>
+
+                                <div id="biomarker-breakdown">
+                                    <!-- Will be populated by JavaScript -->
+                                    <div style="text-align: center; padding: 3rem;">
+                                        <div class="spinner"></div>
+                                        <p style="margin-top: 1rem; color: var(--text-secondary);">Loading results...
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recommendations -->
+                            <div class="card" style="margin-top: 2rem;">
+                                <div class="card-header">
+                                    <h3 class="card-title">Personalized Recommendations</h3>
+                                    <p class="card-subtitle">Actions to improve or maintain your health</p>
+                                </div>
+
+                                <div id="recommendations-list">
+                                    <!-- Will be populated by JavaScript -->
+                                </div>
+                            </div>
+
+                            <!-- Next Steps -->
+                            <div class="card" style="margin-top: 2rem;">
+                                <div class="card-header">
+                                    <h3 class="card-title">Next Steps</h3>
+                                </div>
+
+                                <div id="next-steps">
+                                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                        <a href="/biomarker-form" class="btn btn-primary">
+                                            <span>🔄</span>
+                                            Analyze Another Report
+                                        </a>
+                                        <button id="download-report" class="btn btn-secondary">
+                                            <span>📥</span>
+                                            Download PDF Report
+                                        </button>
+                                        <button id="share-report" class="btn btn-secondary">
+                                            <span>📤</span>
+                                            Share with Doctor
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar -->
+                        <div>
+                            <!-- Quick Summary -->
+                            <div class="card">
+                                <h4 style="margin-bottom: 1.5rem;">Quick Summary</h4>
+
+                                <div style="margin-bottom: 1.5rem;">
+                                    <div
+                                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                        <span style="color: var(--text-secondary);">Overall Score</span>
+                                        <span style="font-size: 2rem; font-weight: 800; color: var(--success-color);"
+                                            id="overall-score">85</span>
+                                    </div>
+                                    <div
+                                        style="height: 8px; background: var(--bg-tertiary); border-radius: 100px; overflow: hidden;">
+                                        <div id="score-bar"
+                                            style="height: 100%; width: 85%; background: var(--success-gradient); transition: width 1s ease-out;">
+                                        </div>
+                                    </div>
+                                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;"
+                                        id="score-interpretation">
+                                        Excellent health indicators
+                                    </p>
+                                </div>
+
+                                <div class="grid grid-2" style="gap: 1rem;">
+                                    <div
+                                        style="text-align: center; padding: 1rem; background: rgba(79, 172, 254, 0.1); border-radius: var(--radius-md);">
+                                        <div style="font-size: 1.75rem; font-weight: 700; color: var(--success-color);"
+                                            id="normal-count">0</div>
+                                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Normal</div>
+                                    </div>
+                                    <div
+                                        style="text-align: center; padding: 1rem; background: rgba(254, 202, 87, 0.1); border-radius: var(--radius-md);">
+                                        <div style="font-size: 1.75rem; font-weight: 700; color: var(--warning-color);"
+                                            id="attention-count">0</div>
+                                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Needs Attention
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Report Info -->
+                            <div class="card card-glass" style="margin-top: 1rem;">
+                                <h4 style="margin-bottom: 1rem;">Report Information</h4>
+                                <div style="font-size: 0.875rem;">
+                                    <div
+                                        style="display: flex; justify-content: space-between; margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-color);">
+                                        <span style="color: var(--text-muted);">Health Issue</span>
+                                        <span style="font-weight: 600;" id="report-health-issue">-</span>
+                                    </div>
+                                    <div
+                                        style="display: flex; justify-content: space-between; margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-color);">
+                                        <span style="color: var(--text-muted);">Analysis Date</span>
+                                        <span style="font-weight: 600;" id="analysis-date">-</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between;">
+                                        <span style="color: var(--text-muted);">Report ID</span>
+                                        <span style="font-weight: 600; font-family: monospace;" id="report-id">-</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Disclaimer -->
+                            <div class="alert alert-warning" style="margin-top: 1rem; font-size: 0.85rem;">
+                                <span>⚠️</span>
+                                <div>
+                                    <strong>Important:</strong> This analysis is for screening purposes only. Consult
+                                    your healthcare provider for medical advice.
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="card card-glass" style="margin-top: 1rem;">
+                                <h4 style="margin-bottom: 1rem; font-size: 0.95rem;">Need Help?</h4>
+                                <button class="btn btn-secondary"
+                                    style="width: 100%; font-size: 0.875rem; margin-bottom: 0.75rem;">
+                                    <span>💬</span>
+                                    Contact Support
+                                </button>
+                                <button id="feedback-btn" class="btn btn-secondary"
+                                    style="width: 100%; font-size: 0.875rem;">
+                                    <span>⭐</span>
+                                    Provide Feedback
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mock data for demonstration (will be replaced with actual API data)
+            const mockResults = {
+                health_status: 'good',
+                health_issue: 'diabetes',
+                overall_score: 85,
+                summary: 'Your biomarkers show good control. Continue with your current treatment plan.',
+                biomarkers: [
+                    {
+                        name: 'HbA1c',
+                        value: 5.4,
+                        unit: '%',
+                        normal_range: '4.0-5.6',
+                        status: 'normal',
+                        interpretation: 'Your HbA1c is within the normal range, indicating good blood sugar control over the past 2-3 months.'
+                    },
+                    {
+                        name: 'Fasting Glucose',
+                        value: 95,
+                        unit: 'mg/dL',
+                        normal_range: '70-100',
+                        status: 'normal',
+                        interpretation: 'Fasting glucose is normal. Continue monitoring your diet and exercise.'
+                    },
+                    {
+                        name: 'Insulin',
+                        value: 28,
+                        unit: 'µU/mL',
+                        normal_range: '2.6-24.9',
+                        status: 'attention',
+                        interpretation: 'Insulin levels are slightly elevated. This may indicate insulin resistance. Consider dietary modifications.'
+                    }
+                ],
+                recommendations: [
+                    'Maintain a balanced diet with low glycemic index foods',
+                    'Engage in regular physical activity (at least 150 minutes per week)',
+                    'Monitor your blood sugar levels regularly',
+                    'Continue with prescribed medications as advised by your doctor',
+                    'Schedule a follow-up appointment in 3 months'
+                ],
+                analysis_date: new Date().toISOString(),
+                report_id: `RPT-${Math.random().toString(36).substr(2, 9).toUpperCase()}`
+            };
+
+            // Try to load actual results from localStorage
+            const resultsData = localStorage.getItem('biomarkerResults');
+            const results = resultsData ? JSON.parse(resultsData) : mockResults;
+
+            // Update UI with results
+            displayResults(results);
+
+            // Event listeners
+            document.getElementById('download-report').addEventListener('click', () => {
+                showToast('PDF download feature coming soon!', 'info');
+            });
+
+            document.getElementById('share-report').addEventListener('click', () => {
+                showToast('Share feature coming soon!', 'info');
+            });
+
+            document.getElementById('feedback-btn').addEventListener('click', () => {
+                const feedback = prompt('How helpful was this analysis? (1-5 stars)');
+                if (feedback) {
+                    showToast('Thank you for your feedback!', 'success');
+                }
+            });
+
+            function displayResults(results) {
+                // Update health status
+                const statusCard = document.querySelector('.card[style*="success-gradient"]');
+                if (results.health_status === 'needs_attention') {
+                    statusCard.style.background = 'var(--warning-gradient)';
+                    document.getElementById('health-status-title').innerHTML = '⚠️ Attention Needed';
+                } else if (results.health_status === 'poor') {
+                    statusCard.style.background = 'var(--danger-gradient)';
+                    document.getElementById('health-status-title').innerHTML = '❌ Consult Doctor';
+                }
+
+                document.getElementById('health-status-message').textContent = results.summary;
+
+                // Update overall score
+                const score = results.overall_score;
+                document.getElementById('overall-score').textContent = score;
+                document.getElementById('score-bar').style.width = `${score}%`;
+
+                if (score >= 80) {
+                    document.getElementById('score-interpretation').textContent = 'Excellent health indicators';
+                    document.getElementById('overall-score').style.color = 'var(--success-color)';
+                } else if (score >= 60) {
+                    document.getElementById('score-interpretation').textContent = 'Good, with room for improvement';
+                    document.getElementById('overall-score').style.color = 'var(--warning-color)';
+                } else {
+                    document.getElementById('score-interpretation').textContent = 'Needs medical attention';
+                    document.getElementById('overall-score').style.color = 'var(--danger-color)';
+                }
+
+                // Update biomarker breakdown
+                const biomarkers = results.biomarkers || [];
+                let normalCount = 0;
+                let attentionCount = 0;
+
+                const breakdown = biomarkers.map((biomarker, index) => {
+                    const isNormal = biomarker.status === 'normal';
+                    if (isNormal) normalCount++;
+                    else attentionCount++;
+
+                    const statusColor = isNormal ? 'var(--success-color)' : 'var(--warning-color)';
+                    const statusIcon = isNormal ? '✓' : '⚠';
+                    const statusText = isNormal ? 'Normal' : 'Needs Attention';
+
+                    return `
+                        <div class="card-glass" style="padding: 1.5rem; margin-bottom: 1rem; animation-delay: ${index * 0.1}s;" class="fade-in">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                                <div>
+                                    <h4 style="margin-bottom: 0.25rem;">${biomarker.name}</h4>
+                                    <div style="font-size: 0.875rem; color: var(--text-muted);">Normal: ${biomarker.normal_range} ${biomarker.unit}</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div style="font-size: 1.75rem; font-weight: 800; color: ${statusColor};">
+                                        ${biomarker.value} <span style="font-size: 1rem; font-weight: 400;">${biomarker.unit}</span>
+                                    </div>
+                                    <div style="display: inline-flex; align-items: center; gap: 0.25rem; background: ${isNormal ? 'rgba(79, 172, 254, 0.1)' : 'rgba(254, 202, 87, 0.1)'}; padding: 0.25rem 0.75rem; border-radius: 100px; font-size: 0.8rem; font-weight: 600; color: ${statusColor};">
+                                        <span>${statusIcon}</span>
+                                        <span>${statusText}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">
+                                ${biomarker.interpretation}
+                            </p>
+                        </div>
+                    `;
+                }).join('');
+
+                document.getElementById('biomarker-breakdown').innerHTML = breakdown;
+
+                // Update counts
+                document.getElementById('normal-count').textContent = normalCount;
+                document.getElementById('attention-count').textContent = attentionCount;
+
+                // Update recommendations
+                const recommendations = (results.recommendations || []).map((rec, index) => `
+                    <div style="display: flex; gap: 1rem; margin-bottom: 1rem; padding: 1rem; background: var(--bg-glass); border-radius: var(--radius-md); animation-delay: ${index * 0.1}s;" class="fade-in">
+                        <div style="flex-shrink: 0; width: 32px; height: 32px; background: var(--primary-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: white;">
+                            ${index + 1}
+                        </div>
+                        <p style="margin: 0; flex: 1;">${rec}</p>
+                    </div>
+                `).join('');
+
+                document.getElementById('recommendations-list').innerHTML = recommendations;
+
+                // Update report info
+                document.getElementById('report-health-issue').textContent =
+                    results.health_issue.charAt(0).toUpperCase() + results.health_issue.slice(1);
+
+                const analysisDate = new Date(results.analysis_date);
+                document.getElementById('analysis-date').textContent =
+                    analysisDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+                document.getElementById('report-id').textContent = results.report_id;
+            }
+
+            // Initialize with mock data or call API
+            // displayBiomarkerResults(); // This function is in main.js but we're using mock data for now
+        });
+    </script>
+</body>
+
+</html>

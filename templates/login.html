@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login to your MediPredict account">
+    <title>Login - MediPredict</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">⚕</div>
+                MediPredict
+            </a>
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/signup" class="nav-link">Sign Up</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Login Form -->
+    <div class="page-wrapper">
+        <div class="content-wrapper">
+            <div class="container">
+                <div style="max-width: 500px; margin: 0 auto;">
+                    <!-- Header -->
+                    <div class="text-center" style="margin-bottom: 3rem;">
+                        <h1 style="margin-bottom: 0.5rem;">Welcome Back</h1>
+                        <p style="font-size: 1.125rem; color: var(--text-secondary);">
+                            Login to access your health dashboard
+                        </p>
+                    </div>
+
+                    <!-- Login Card -->
+                    <div class="card">
+                        <form id="login-form">
+                            <!-- Email -->
+                            <div class="form-group">
+                                <label class="form-label" for="email">
+                                    Email Address <span class="required">*</span>
+                                </label>
+                                <input type="email" id="email" name="email" class="form-input"
+                                    placeholder="your.email@example.com" required autofocus />
+                            </div>
+
+                            <!-- Password -->
+                            <div class="form-group">
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                    <label class="form-label" for="password" style="margin-bottom: 0;">
+                                        Password <span class="required">*</span>
+                                    </label>
+                                    <a href="#"
+                                        style="font-size: 0.875rem; color: var(--primary-color); font-weight: 600;">
+                                        Forgot password?
+                                    </a>
+                                </div>
+                                <div style="position: relative;">
+                                    <input type="password" id="password" name="password" class="form-input"
+                                        placeholder="Enter your password" required />
+                                    <button type="button" id="toggle-password"
+                                        style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 1.125rem;">
+                                        👁️
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Remember Me -->
+                            <div class="checkbox-wrapper" style="margin-bottom: 2rem;">
+                                <input type="checkbox" id="remember" class="checkbox-input" />
+                                <label class="checkbox-label" for="remember">
+                                    Remember me for 30 days
+                                </label>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">
+                                Login to Dashboard
+                                <span>→</span>
+                            </button>
+
+                            <!-- Divider -->
+                            <div style="position: relative; text-align: center; margin: 2rem 0;">
+                                <div style="border-top: 1px solid var(--border-color);"></div>
+                                <span
+                                    style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--bg-card); padding: 0 1rem; color: var(--text-muted); font-size: 0.875rem;">
+                                    OR
+                                </span>
+                            </div>
+
+                            <!-- Demo Login (for testing) -->
+                            <button type="button" id="demo-login" class="btn btn-secondary" style="width: 100%;">
+                                <span>🚀</span>
+                                Try Demo Account
+                            </button>
+
+                            <!-- Signup Link -->
+                            <div class="text-center" style="margin-top: 1.5rem;">
+                                <p style="color: var(--text-secondary);">
+                                    Don't have an account?
+                                    <a href="/signup" style="color: var(--primary-color); font-weight: 600;">
+                                        Create one now
+                                    </a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Quick Access Cards -->
+                    <div class="grid grid-2" style="margin-top: 2rem; gap: 1rem;">
+                        <div class="card card-glass" style="padding: 1.5rem; text-align: center;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔍</div>
+                            <h4 style="font-size: 1rem; margin-bottom: 0.25rem;">Symptom Check</h4>
+                            <p style="font-size: 0.875rem; color: var(--text-muted); margin: 0;">
+                                Quick screening without account
+                            </p>
+                            <a href="/symptom-checker" class="btn btn-small btn-secondary"
+                                style="margin-top: 1rem; width: 100%;">
+                                Start Now
+                            </a>
+                        </div>
+
+                        <div class="card card-glass" style="padding: 1.5rem; text-align: center;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🧬</div>
+                            <h4 style="font-size: 1rem; margin-bottom: 0.25rem;">Lab Analysis</h4>
+                            <p style="font-size: 0.875rem; color: var(--text-muted); margin: 0;">
+                                Analyze biomarkers instantly
+                            </p>
+                            <a href="/biomarker-form" class="btn btn-small btn-secondary"
+                                style="margin-top: 1rem; width: 100%;">
+                                Upload Lab
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+    <script>
+        // Initialize login form
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('login-form');
+            const togglePassword = document.getElementById('toggle-password');
+            const passwordInput = document.getElementById('password');
+            const emailInput = document.getElementById('email');
+            const demoLoginBtn = document.getElementById('demo-login');
+
+            // Toggle password visibility
+            togglePassword.addEventListener('click', () => {
+                const type = passwordInput.type === 'password' ? 'text' : 'password';
+                passwordInput.type = type;
+                togglePassword.textContent = type === 'password' ? '👁️' : '🙈';
+            });
+
+            // Email validation on blur
+            emailInput.addEventListener('blur', () => {
+                clearFieldError(emailInput);
+
+                if (emailInput.value && !validateEmail(emailInput.value)) {
+                    showFieldError(emailInput, 'Please enter a valid email address');
+                }
+            });
+
+            // Demo login
+            demoLoginBtn.addEventListener('click', () => {
+                emailInput.value = 'demo@medipredict.com';
+                passwordInput.value = 'demo1234';
+                showToast('Demo credentials loaded!', 'info');
+            });
+
+            // Form submission
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                // Clear all previous errors
+                document.querySelectorAll('.form-input').forEach(input => clearFieldError(input));
+
+                // Validate fields
+                let isValid = true;
+
+                // Email validation
+                if (!validateEmail(emailInput.value)) {
+                    showFieldError(emailInput, 'Please enter a valid email address');
+                    isValid = false;
+                }
+
+                // Password validation
+                if (!validateRequired(passwordInput.value)) {
+                    showFieldError(passwordInput, 'Password is required');
+                    isValid = false;
+                }
+
+                if (!isValid) {
+                    return;
+                }
+
+                // Get remember me preference
+                const rememberMe = document.getElementById('remember').checked;
+
+                // Prepare login data
+                const loginData = {
+                    email: emailInput.value.trim().toLowerCase(),
+                    password: passwordInput.value,
+                    remember: rememberMe
+                };
+
+                // Submit to server
+                await handleLogin(loginData.email, loginData.password);
+            });
+
+            // Auto-fill from URL params (for demo/testing)
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('demo') === 'true') {
+                demoLoginBtn.click();
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your MediPredict profile and settings">
+    <title>Profile - MediPredict</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">⚕</div>
+                MediPredict
+            </a>
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="/profile" class="nav-link active">Profile</a></li>
+                <li><a href="/symptom-checker" class="nav-link">Symptom Checker</a></li>
+                <li><a href="/biomarker-form" class="nav-link">Lab Analysis</a></li>
+                <li>
+                    <button id="logout-btn" class="btn btn-secondary btn-small">
+                        Logout
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Profile Content -->
+    <div class="page-wrapper">
+        <div class="content-wrapper">
+            <div class="container">
+                <!-- Header -->
+                <div class="text-center" style="margin-bottom: 3rem;">
+                    <h1>Your Profile</h1>
+                    <p style="font-size: 1.125rem; color: var(--text-secondary);">
+                        Manage your personal information and settings
+                    </p>
+                </div>
+
+                <div class="grid grid-3" style="align-items: start;">
+                    <!-- Profile Card -->
+                    <div class="card" style="grid-column: span 2;">
+                        <div class="card-header">
+                            <h3 class="card-title">Personal Information</h3>
+                            <p class="card-subtitle">Update your profile details</p>
+                        </div>
+
+                        <form id="profile-form">
+                            <div class="grid grid-2">
+                                <!-- Name -->
+                                <div class="form-group">
+                                    <label class="form-label" for="name">
+                                        Full Name <span class="required">*</span>
+                                    </label>
+                                    <input type="text" id="name" name="name" class="form-input"
+                                        placeholder="Your full name" required />
+                                </div>
+
+                                <!-- Email -->
+                                <div class="form-group">
+                                    <label class="form-label" for="email">
+                                        Email Address <span class="required">*</span>
+                                    </label>
+                                    <input type="email" id="email" name="email" class="form-input"
+                                        placeholder="your.email@example.com" required disabled />
+                                    <div class="form-helper">Email cannot be changed</div>
+                                </div>
+
+                                <!-- Age -->
+                                <div class="form-group">
+                                    <label class="form-label" for="age">
+                                        Age
+                                    </label>
+                                    <input type="number" id="age" name="age" class="form-input" placeholder="Your age"
+                                        min="1" max="120" />
+                                </div>
+
+                                <!-- Phone -->
+                                <div class="form-group">
+                                    <label class="form-label" for="phone">
+                                        Phone Number
+                                    </label>
+                                    <input type="tel" id="phone" name="phone" class="form-input"
+                                        placeholder="+1 (555) 000-0000" />
+                                </div>
+                            </div>
+
+                            <!-- Location -->
+                            <div class="form-group">
+                                <label class="form-label" for="location">
+                                    Location
+                                </label>
+                                <input type="text" id="location" name="location" class="form-input"
+                                    placeholder="City, Country" />
+                            </div>
+
+                            <!-- Gender -->
+                            <div class="form-group">
+                                <label class="form-label">Gender (Optional for better predictions)</label>
+                                <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                                    <div class="radio-wrapper">
+                                        <input type="radio" id="gender-male" name="gender" value="male"
+                                            class="radio-input" />
+                                        <label class="radio-label" for="gender-male">Male</label>
+                                    </div>
+                                    <div class="radio-wrapper">
+                                        <input type="radio" id="gender-female" name="gender" value="female"
+                                            class="radio-input" />
+                                        <label class="radio-label" for="gender-female">Female</label>
+                                    </div>
+                                    <div class="radio-wrapper">
+                                        <input type="radio" id="gender-other" name="gender" value="other"
+                                            class="radio-input" />
+                                        <label class="radio-label" for="gender-other">Other</label>
+                                    </div>
+                                    <div class="radio-wrapper">
+                                        <input type="radio" id="gender-prefer-not" name="gender" value="prefer_not"
+                                            class="radio-input" />
+                                        <label class="radio-label" for="gender-prefer-not">Prefer not to say</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Medical History (Optional) -->
+                            <div class="form-group">
+                                <label class="form-label" for="medical-history">
+                                    Known Medical Conditions (Optional)
+                                </label>
+                                <textarea id="medical-history" name="medical_history" class="form-textarea"
+                                    placeholder="List any known medical conditions, allergies, or ongoing treatments..."></textarea>
+                                <div class="form-helper">This information helps provide better health screening results
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                                <button type="submit" class="btn btn-primary" style="flex: 1;">
+                                    <span>💾</span>
+                                    Save Changes
+                                </button>
+                                <button type="button" id="cancel-btn" class="btn btn-secondary">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div>
+                        <!-- Profile Stats -->
+                        <div class="card">
+                            <h4 style="margin-bottom: 1.5rem;">Account Stats</h4>
+
+                            <div style="margin-bottom: 1.5rem;">
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                    <span style="color: var(--text-secondary); font-size: 0.9rem;">Screenings</span>
+                                    <span style="font-size: 1.5rem; font-weight: 700;" id="screenings-count">0</span>
+                                </div>
+                                <div
+                                    style="height: 4px; background: var(--bg-tertiary); border-radius: 100px; overflow: hidden;">
+                                    <div style="height: 100%; width: 60%; background: var(--primary-gradient);"></div>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 1.5rem;">
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                    <span style="color: var(--text-secondary); font-size: 0.9rem;">Lab Reports</span>
+                                    <span style="font-size: 1.5rem; font-weight: 700;" id="reports-count">0</span>
+                                </div>
+                                <div
+                                    style="height: 4px; background: var(--bg-tertiary); border-radius: 100px; overflow: hidden;">
+                                    <div style="height: 100%; width: 30%; background: var(--success-gradient);"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                    <span style="color: var(--text-secondary); font-size: 0.9rem;">Member Since</span>
+                                    <span style="font-size: 0.95rem; font-weight: 600;" id="member-since">Jan
+                                        2025</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="card" style="margin-top: 1rem;">
+                            <h4 style="margin-bottom: 1rem;">Quick Actions</h4>
+
+                            <a href="/symptom-checker" class="btn btn-secondary"
+                                style="width: 100%; margin-bottom: 0.75rem;">
+                                <span>🔍</span>
+                                Symptom Check
+                            </a>
+
+                            <a href="/biomarker-form" class="btn btn-secondary"
+                                style="width: 100%; margin-bottom: 0.75rem;">
+                                <span>🧬</span>
+                                Upload Lab Report
+                            </a>
+
+                            <button id="view-history-btn" class="btn btn-secondary" style="width: 100%;">
+                                <span>📋</span>
+                                View History
+                            </button>
+                        </div>
+
+                        <!-- Privacy Settings -->
+                        <div class="card card-glass" style="margin-top: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                                <div style="font-size: 1.5rem;">🔒</div>
+                                <h4 style="margin: 0;">Privacy</h4>
+                            </div>
+
+                            <div class="checkbox-wrapper" style="margin-bottom: 0.5rem;">
+                                <input type="checkbox" id="data-retention" class="checkbox-input" checked />
+                                <label class="checkbox-label" for="data-retention" style="font-size: 0.875rem;">
+                                    Retain health data for 90 days
+                                </label>
+                            </div>
+
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="anonymous-stats" class="checkbox-input" checked />
+                                <label class="checkbox-label" for="anonymous-stats" style="font-size: 0.875rem;">
+                                    Share anonymous statistics
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Danger Zone -->
+                        <div class="card" style="margin-top: 1rem; border-color: rgba(255, 107, 107, 0.3);">
+                            <h4 style="color: var(--danger-color); margin-bottom: 1rem;">Danger Zone</h4>
+
+                            <button id="delete-account-btn" class="btn btn-danger"
+                                style="width: 100%; font-size: 0.875rem;">
+                                <span>⚠️</span>
+                                Delete Account
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load user profile
+            loadUserProfile();
+
+            // Form elements
+            const profileForm = document.getElementById('profile-form');
+            const cancelBtn = document.getElementById('cancel-btn');
+            const logoutBtn = document.getElementById('logout-btn');
+            const deleteAccountBtn = document.getElementById('delete-account-btn');
+            const viewHistoryBtn = document.getElementById('view-history-btn');
+
+            // Cancel button - reload original data
+            cancelBtn.addEventListener('click', () => {
+                loadUserProfile();
+                showToast('Changes cancelled', 'info');
+            });
+
+            // Logout button
+            logoutBtn.addEventListener('click', () => {
+                if (confirm('Are you sure you want to logout?')) {
+                    handleLogout();
+                }
+            });
+
+            // Delete account button
+            deleteAccountBtn.addEventListener('click', () => {
+                const confirmation = prompt('This action cannot be undone. Type "DELETE" to confirm:');
+                if (confirmation === 'DELETE') {
+                    showLoading('Deleting account...');
+                    setTimeout(() => {
+                        hideLoading();
+                        showToast('Account deleted successfully', 'success');
+                        setTimeout(() => {
+                            handleLogout();
+                        }, 1500);
+                    }, 2000);
+                } else if (confirmation !== null) {
+                    showToast('Account deletion cancelled', 'info');
+                }
+            });
+
+            // View history button
+            viewHistoryBtn.addEventListener('click', () => {
+                showToast('History feature coming soon!', 'info');
+            });
+
+            // Form submission
+            profileForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                // Collect form data
+                const formData = {
+                    name: document.getElementById('name').value.trim(),
+                    age: document.getElementById('age').value || null,
+                    phone: document.getElementById('phone').value.trim() || null,
+                    location: document.getElementById('location').value.trim() || null,
+                    gender: document.querySelector('input[name="gender"]:checked')?.value || null,
+                    medical_history: document.getElementById('medical-history').value.trim() || null
+                };
+
+                // Validate name
+                if (!validateRequired(formData.name)) {
+                    showFieldError(document.getElementById('name'), 'Name is required');
+                    return;
+                }
+
+                // Update profile
+                await updateProfile(formData);
+            });
+
+            // Load stats (mock data for now)
+            document.getElementById('screenings-count').textContent = '3';
+            document.getElementById('reports-count').textContent = '1';
+
+            // Set member since date
+            if (currentUser && currentUser.created_at) {
+                const date = new Date(currentUser.created_at);
+                const options = { month: 'short', year: 'numeric' };
+                document.getElementById('member-since').textContent = date.toLocaleDateString('en-US', options);
+            }
+        });
+    </script>
+</body>
+
+</html>

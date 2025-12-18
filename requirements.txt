@@ -1,0 +1,12 @@
+# Flask and Extensions
+Flask>=2.3.0
+Flask-SQLAlchemy>=3.0.0
+
+# Security (comes with Flask)
+Werkzeug>=2.3.0
+
+# Database (comes with Flask-SQLAlchemy)
+SQLAlchemy>=2.0.0
+
+# WSGI Server for production (optional)
+gunicorn>=20.1.0

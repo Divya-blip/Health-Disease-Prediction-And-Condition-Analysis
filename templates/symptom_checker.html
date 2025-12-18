@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered symptom checker to help screen potential health conditions">
+    <title>Symptom Checker - MediPredict</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">⚕</div>
+                MediPredict
+            </a>
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/symptom-checker" class="nav-link active">Symptom Checker</a></li>
+                <li><a href="/biomarker-form" class="nav-link">Lab Analysis</a></li>
+                <li><a href="/profile" class="nav-link">Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Symptom Checker Content -->
+    <div class="page-wrapper">
+        <div class="content-wrapper">
+            <div class="container">
+                <!-- Header -->
+                <div class="text-center" style="margin-bottom: 3rem;">
+                    <div
+                        style="display: inline-block; background: rgba(102, 126, 234, 0.1); padding: 0.5rem 1.5rem; border-radius: 100px; margin-bottom: 1rem; border: 1px solid rgba(102, 126, 234, 0.3);">
+                        <span style="color: var(--primary-color); font-weight: 600;">🔍 Intelligent Symptom
+                            Analysis</span>
+                    </div>
+                    <h1>Symptom Checker</h1>
+                    <p style="font-size: 1.125rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto;">
+                        Select your symptoms below. Our AI will analyze patterns and provide screening insights.
+                    </p>
+                </div>
+
+                <!-- Important Notice -->
+                <div class="alert alert-warning" style="max-width: 900px; margin: 0 auto 3rem;">
+                    <span style="font-size: 1.5rem;">⚠️</span>
+                    <div>
+                        <strong>Medical Disclaimer:</strong> This tool is for informational screening purposes only and
+                        is not a substitute for professional medical advice, diagnosis, or treatment.
+                    </div>
+                </div>
+
+                <div style="max-width: 1200px; margin: 0 auto;">
+                    <div class="grid grid-3" style="align-items: start;">
+                        <!-- Symptom Selection -->
+                        <div class="card" style="grid-column: span 2;">
+                            <div class="card-header">
+                                <h3 class="card-title">Select Your Symptoms</h3>
+                                <p class="card-subtitle">
+                                    Choose at least 3 symptoms you're experiencing. The more specific you are, the
+                                    better our analysis.
+                                </p>
+                            </div>
+
+                            <!-- Symptom Categories -->
+                            <div id="symptom-categories">
+                                <!-- General Symptoms -->
+                                <div class="symptom-category" style="margin-bottom: 2rem;">
+                                    <h4
+                                        style="margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border-color);">
+                                        <span style="margin-right: 0.5rem;">🤒</span>
+                                        General Symptoms
+                                    </h4>
+                                    <div class="grid grid-2">
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="fever" class="checkbox-input symptom-checkbox"
+                                                value="fever" />
+                                            <label class="checkbox-label" for="fever">Fever</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="fatigue" class="checkbox-input symptom-checkbox"
+                                                value="fatigue" />
+                                            <label class="checkbox-label" for="fatigue">Fatigue / Tiredness</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="chills" class="checkbox-input symptom-checkbox"
+                                                value="chills" />
+                                            <label class="checkbox-label" for="chills">Chills</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="weakness" class="checkbox-input symptom-checkbox"
+                                                value="weakness" />
+                                            <label class="checkbox-label" for="weakness">Weakness</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="weight-loss"
+                                                class="checkbox-input symptom-checkbox" value="weight_loss" />
+                                            <label class="checkbox-label" for="weight-loss">Unexplained Weight
+                                                Loss</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="weight-gain"
+                                                class="checkbox-input symptom-checkbox" value="weight_gain" />
+                                            <label class="checkbox-label" for="weight-gain">Weight Gain</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Respiratory Symptoms -->
+                                <div class="symptom-category" style="margin-bottom: 2rem;">
+                                    <h4
+                                        style="margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border-color);">
+                                        <span style="margin-right: 0.5rem;">🫁</span>
+                                        Respiratory Symptoms
+                                    </h4>
+                                    <div class="grid grid-2">
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="cough" class="checkbox-input symptom-checkbox"
+                                                value="cough" />
+                                            <label class="checkbox-label" for="cough">Cough</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="shortness-breath"
+                                                class="checkbox-input symptom-checkbox" value="shortness_of_breath" />
+                                            <label class="checkbox-label" for="shortness-breath">Shortness of
+                                                Breath</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="wheezing" class="checkbox-input symptom-checkbox"
+                                                value="wheezing" />
+                                            <label class="checkbox-label" for="wheezing">Wheezing</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="chest-pain"
+                                                class="checkbox-input symptom-checkbox" value="chest_pain" />
+                                            <label class="checkbox-label" for="chest-pain">Chest Pain</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="sore-throat"
+                                                class="checkbox-input symptom-checkbox" value="sore_throat" />
+                                            <label class="checkbox-label" for="sore-throat">Sore Throat</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="nasal-congestion"
+                                                class="checkbox-input symptom-checkbox" value="nasal_congestion" />
+                                            <label class="checkbox-label" for="nasal-congestion">Nasal
+                                                Congestion</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Digestive Symptoms -->
+                                <div class="symptom-category" style="margin-bottom: 2rem;">
+                                    <h4
+                                        style="margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border-color);">
+                                        <span style="margin-right: 0.5rem;">🫃</span>
+                                        Digestive Symptoms
+                                    </h4>
+                                    <div class="grid grid-2">
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="nausea" class="checkbox-input symptom-checkbox"
+                                                value="nausea" />
+                                            <label class="checkbox-label" for="nausea">Nausea</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="vomiting" class="checkbox-input symptom-checkbox"
+                                                value="vomiting" />
+                                            <label class="checkbox-label" for="vomiting">Vomiting</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="diarrhea" class="checkbox-input symptom-checkbox"
+                                                value="diarrhea" />
+                                            <label class="checkbox-label" for="diarrhea">Diarrhea</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="constipation"
+                                                class="checkbox-input symptom-checkbox" value="constipation" />
+                                            <label class="checkbox-label" for="constipation">Constipation</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="abdominal-pain"
+                                                class="checkbox-input symptom-checkbox" value="abdominal_pain" />
+                                            <label class="checkbox-label" for="abdominal-pain">Abdominal Pain</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="bloating" class="checkbox-input symptom-checkbox"
+                                                value="bloating" />
+                                            <label class="checkbox-label" for="bloating">Bloating</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Neurological Symptoms -->
+                                <div class="symptom-category" style="margin-bottom: 2rem;">
+                                    <h4
+                                        style="margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border-color);">
+                                        <span style="margin-right: 0.5rem;">🧠</span>
+                                        Neurological Symptoms
+                                    </h4>
+                                    <div class="grid grid-2">
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="headache" class="checkbox-input symptom-checkbox"
+                                                value="headache" />
+                                            <label class="checkbox-label" for="headache">Headache</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="dizziness"
+                                                class="checkbox-input symptom-checkbox" value="dizziness" />
+                                            <label class="checkbox-label" for="dizziness">Dizziness</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="confusion"
+                                                class="checkbox-input symptom-checkbox" value="confusion" />
+                                            <label class="checkbox-label" for="confusion">Confusion</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="numbness" class="checkbox-input symptom-checkbox"
+                                                value="numbness" />
+                                            <label class="checkbox-label" for="numbness">Numbness / Tingling</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="vision-changes"
+                                                class="checkbox-input symptom-checkbox" value="vision_changes" />
+                                            <label class="checkbox-label" for="vision-changes">Vision Changes</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="memory-loss"
+                                                class="checkbox-input symptom-checkbox" value="memory_loss" />
+                                            <label class="checkbox-label" for="memory-loss">Memory Problems</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Other Symptoms -->
+                                <div class="symptom-category">
+                                    <h4
+                                        style="margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border-color);">
+                                        <span style="margin-right: 0.5rem;">💊</span>
+                                        Other Symptoms
+                                    </h4>
+                                    <div class="grid grid-2">
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="joint-pain"
+                                                class="checkbox-input symptom-checkbox" value="joint_pain" />
+                                            <label class="checkbox-label" for="joint-pain">Joint Pain</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="muscle-pain"
+                                                class="checkbox-input symptom-checkbox" value="muscle_pain" />
+                                            <label class="checkbox-label" for="muscle-pain">Muscle Pain</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="rash" class="checkbox-input symptom-checkbox"
+                                                value="rash" />
+                                            <label class="checkbox-label" for="rash">Skin Rash</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="swelling" class="checkbox-input symptom-checkbox"
+                                                value="swelling" />
+                                            <label class="checkbox-label" for="swelling">Swelling</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="increased-thirst"
+                                                class="checkbox-input symptom-checkbox" value="increased_thirst" />
+                                            <label class="checkbox-label" for="increased-thirst">Increased
+                                                Thirst</label>
+                                        </div>
+                                        <div class="checkbox-wrapper">
+                                            <input type="checkbox" id="frequent-urination"
+                                                class="checkbox-input symptom-checkbox" value="frequent_urination" />
+                                            <label class="checkbox-label" for="frequent-urination">Frequent
+                                                Urination</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Summary Sidebar -->
+                        <div>
+                            <div class="card" style="position: sticky; top: 100px;">
+                                <h4 style="margin-bottom: 1.5rem;">Selection Summary</h4>
+
+                                <div style="text-align: center; margin-bottom: 2rem;">
+                                    <div
+                                        style="width: 100px; height: 100px; margin: 0 auto; border-radius: 50%; background: var(--primary-gradient); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 800; color: white; box-shadow: var(--shadow-glow);">
+                                        <span id="selected-count">0</span>
+                                    </div>
+                                    <p style="margin-top: 1rem; color: var(--text-secondary);">Symptoms Selected</p>
+                                </div>
+
+                                <div class="alert alert-info" style="font-size: 0.875rem;">
+                                    <span>ℹ️</span>
+                                    <span>Select at least 3 symptoms for accurate screening</span>
+                                </div>
+
+                                <div id="selected-symptoms-list"
+                                    style="margin-top: 1.5rem; margin-bottom: 1.5rem; max-height: 200px; overflow-y: auto;">
+                                    <p style="color: var(--text-muted); font-size: 0.9rem; text-align: center;">
+                                        No symptoms selected yet
+                                    </p>
+                                </div>
+
+                                <button id="submit-symptoms" class="btn btn-primary btn-large" style="width: 100%;"
+                                    disabled>
+                                    <span>🔍</span>
+                                    Analyze Symptoms
+                                </button>
+
+                                <button id="clear-symptoms" class="btn btn-secondary"
+                                    style="width: 100%; margin-top: 0.75rem;">
+                                    Clear All
+                                </button>
+                            </div>
+
+                            <!-- Help Card -->
+                            <div class="card card-glass" style="margin-top: 1rem;">
+                                <h4 style="margin-bottom: 1rem;">💡 Tips</h4>
+                                <ul
+                                    style="list-style: none; padding: 0; font-size: 0.875rem; color: var(--text-secondary);">
+                                    <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+                                        <span style="position: absolute; left: 0;">→</span>
+                                        Be as specific as possible
+                                    </li>
+                                    <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+                                        <span style="position: absolute; left: 0;">→</span>
+                                        Include all relevant symptoms
+                                    </li>
+                                    <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+                                        <span style="position: absolute; left: 0;">→</span>
+                                        Don't include minor symptoms
+                                    </li>
+                                    <li style="padding-left: 1.5rem; position: relative;">
+                                        <span style="position: absolute; left: 0;">→</span>
+                                        Results are screening only
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const symptomCheckboxes = document.querySelectorAll('.symptom-checkbox');
+            const selectedCount = document.getElementById('selected-count');
+            const selectedSymptomsList = document.getElementById('selected-symptoms-list');
+            const submitButton = document.getElementById('submit-symptoms');
+            const clearButton = document.getElementById('clear-symptoms');
+            let selectedSymptoms = [];
+
+            // Update UI when symptoms are selected
+            function updateSymptomUI() {
+                selectedCount.textContent = selectedSymptoms.length;
+
+                if (selectedSymptoms.length === 0) {
+                    selectedSymptomsList.innerHTML = '<p style="color: var(--text-muted); font-size: 0.9rem; text-align: center;">No symptoms selected yet</p>';
+                    submitButton.disabled = true;
+                } else {
+                    selectedSymptomsList.innerHTML = selectedSymptoms
+                        .map(symptom => `
+                            <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: var(--bg-glass); border-radius: var(--radius-sm); margin-bottom: 0.5rem;">
+                                <span style="color: var(--primary-color);">✓</span>
+                                <span style="font-size: 0.875rem;">${formatSymptomName(symptom)}</span>
+                            </div>
+                        `)
+                        .join('');
+
+                    submitButton.disabled = selectedSymptoms.length < 3;
+                }
+            }
+
+            function formatSymptomName(symptom) {
+                return symptom.split('_').map(word =>
+                    word.charAt(0).toUpperCase() + word.slice(1)
+                ).join(' ');
+            }
+
+            // Handle symptom selection
+            symptomCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', (e) => {
+                    if (e.target.checked) {
+                        selectedSymptoms.push(e.target.value);
+                    } else {
+                        selectedSymptoms = selectedSymptoms.filter(s => s !== e.target.value);
+                    }
+                    updateSymptomUI();
+                });
+            });
+
+            // Clear all symptoms
+            clearButton.addEventListener('click', () => {
+                symptomCheckboxes.forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+                selectedSymptoms = [];
+                updateSymptomUI();
+                showToast('All symptoms cleared', 'info');
+            });
+
+            // Initialize symptom checker
+            initSymptomChecker();
+
+            // Initialize UI
+            updateSymptomUI();
+        });
+    </script>
+</body>
+
+</html>

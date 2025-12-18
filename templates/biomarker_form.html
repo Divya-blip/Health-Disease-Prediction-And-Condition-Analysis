@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Upload and analyze your lab biomarker reports with AI">
+    <title>Biomarker Analysis - MediPredict</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">⚕</div>
+                MediPredict
+            </a>
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/symptom-checker" class="nav-link">Symptom Checker</a></li>
+                <li><a href="/biomarker-form" class="nav-link active">Lab Analysis</a></li>
+                <li><a href="/profile" class="nav-link">Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Biomarker Form Content -->
+    <div class="page-wrapper">
+        <div class="content-wrapper">
+            <div class="container">
+                <!-- Header -->
+                <div class="text-center" style="margin-bottom: 3rem;">
+                    <div
+                        style="display: inline-block; background: rgba(79, 172, 254, 0.1); padding: 0.5rem 1.5rem; border-radius: 100px; margin-bottom: 1rem; border: 1px solid rgba(79, 172, 254, 0.3);">
+                        <span style="color: var(--success-color); font-weight: 600;">🧬 AI-Powered Lab Analysis</span>
+                    </div>
+                    <h1>Biomarker Analysis</h1>
+                    <p style="font-size: 1.125rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto;">
+                        Enter your lab report values for intelligent health screening and personalized recommendations
+                    </p>
+                </div>
+
+                <!-- Important Notice -->
+                <div class="alert alert-warning" style="max-width: 900px; margin: 0 auto 3rem;">
+                    <span style="font-size: 1.5rem;">⚠️</span>
+                    <div>
+                        <strong>Important:</strong> Ensure all values are entered correctly with proper units.
+                        Double-check your lab report before submission.
+                    </div>
+                </div>
+
+                <div style="max-width: 1200px; margin: 0 auto;">
+                    <div class="grid grid-3" style="align-items: start;">
+                        <!-- Biomarker Form -->
+                        <div class="card" style="grid-column: span 2;">
+                            <div class="card-header">
+                                <h3 class="card-title">Lab Report Information</h3>
+                                <p class="card-subtitle">
+                                    Select the health condition and enter your biomarker values from your lab report
+                                </p>
+                            </div>
+
+                            <form id="biomarker-form">
+                                <!-- Health Issue Selection -->
+                                <div class="form-group">
+                                    <label class="form-label" for="health-issue">
+                                        Select Health Condition <span class="required">*</span>
+                                    </label>
+                                    <select id="health-issue" name="health_issue" class="form-select" required>
+                                        <option value="">-- Select a condition --</option>
+                                        <option value="diabetes">Diabetes / Blood Sugar</option>
+                                        <option value="thyroid">Thyroid Function</option>
+                                        <option value="cardiovascular">Cardiovascular Health</option>
+                                        <option value="liver">Liver Function</option>
+                                        <option value="kidney">Kidney Function</option>
+                                        <option value="lipid">Lipid Panel</option>
+                                    </select>
+                                    <div class="form-helper">Choose the condition most relevant to your lab report</div>
+                                </div>
+
+                                <!-- Dynamic Biomarker Fields -->
+                                <div id="biomarker-fields">
+                                    <div
+                                        style="text-align: center; padding: 3rem 1rem; background: var(--bg-glass); border-radius: var(--radius-lg); border: 2px dashed var(--border-color);">
+                                        <div style="font-size: 3rem; margin-bottom: 1rem;">📋</div>
+                                        <h4 style="margin-bottom: 0.5rem;">Select a Health Condition</h4>
+                                        <p style="color: var(--text-muted); margin: 0;">
+                                            Biomarker fields will appear here based on your selection
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Additional Information -->
+                                <div id="additional-info" style="display: none;">
+                                    <h4
+                                        style="margin-top: 2rem; margin-bottom: 1.5rem; padding-top: 2rem; border-top: 2px solid var(--border-color);">
+                                        Additional Information (Optional)
+                                    </h4>
+
+                                    <div class="grid grid-2">
+                                        <!-- Report Date -->
+                                        <div class="form-group">
+                                            <label class="form-label" for="report-date">
+                                                Report Date
+                                            </label>
+                                            <input type="date" id="report-date" name="report_date" class="form-input" />
+                                        </div>
+
+                                        <!-- Fasting Status -->
+                                        <div class="form-group">
+                                            <label class="form-label">Was this a fasting test?</label>
+                                            <div style="display: flex; gap: 2rem;">
+                                                <div class="radio-wrapper">
+                                                    <input type="radio" id="fasting-yes" name="fasting" value="yes"
+                                                        class="radio-input" />
+                                                    <label class="radio-label" for="fasting-yes">Yes</label>
+                                                </div>
+                                                <div class="radio-wrapper">
+                                                    <input type="radio" id="fasting-no" name="fasting" value="no"
+                                                        class="radio-input" />
+                                                    <label class="radio-label" for="fasting-no">No</label>
+                                                </div>
+                                                <div class="radio-wrapper">
+                                                    <input type="radio" id="fasting-unknown" name="fasting"
+                                                        value="unknown" class="radio-input" checked />
+                                                    <label class="radio-label" for="fasting-unknown">Unknown</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Notes -->
+                                    <div class="form-group">
+                                        <label class="form-label" for="notes">
+                                            Additional Notes
+                                        </label>
+                                        <textarea id="notes" name="notes" class="form-textarea"
+                                            placeholder="Any additional information about your health, medications, or recent changes..."
+                                            rows="3"></textarea>
+                                    </div>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                                    <button type="submit" id="submit-biomarkers" class="btn btn-primary btn-large"
+                                        style="flex: 1;" disabled>
+                                        <span>🔬</span>
+                                        Analyze Report
+                                    </button>
+                                    <button type="button" id="reset-form" class="btn btn-secondary">
+                                        Reset
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Information Sidebar -->
+                        <div>
+                            <!-- Normal Ranges Card (Dynamic) -->
+                            <div class="card" id="normal-ranges-card" style="display: none;">
+                                <h4 style="margin-bottom: 1.5rem;">📊 Normal Ranges</h4>
+                                <div id="normal-ranges-content">
+                                    <!-- Will be populated dynamically -->
+                                </div>
+                            </div>
+
+                            <!-- Help Card -->
+                            <div class="card card-glass">
+                                <h4 style="margin-bottom: 1rem;">💡 How to Use</h4>
+                                <ol
+                                    style="padding-left: 1.25rem; font-size: 0.875rem; color: var(--text-secondary); line-height: 1.8;">
+                                    <li>Select your health condition</li>
+                                    <li>Enter biomarker values from your lab report</li>
+                                    <li>Double-check all values and units</li>
+                                    <li>Click "Analyze Report" for results</li>
+                                </ol>
+                            </div>
+
+                            <!-- Tips Card -->
+                            <div class="card card-glass" style="margin-top: 1rem;">
+                                <h4 style="margin-bottom: 1rem;">✅ Tips for Accuracy</h4>
+                                <ul
+                                    style="list-style: none; padding: 0; font-size: 0.875rem; color: var(--text-secondary);">
+                                    <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+                                        <span style="position: absolute; left: 0;">→</span>
+                                        Use the exact values from your report
+                                    </li>
+                                    <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+                                        <span style="position: absolute; left: 0;">→</span>
+                                        Pay attention to units (mg/dL, %, etc.)
+                                    </li>
+                                    <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+                                        <span style="position: absolute; left: 0;">→</span>
+                                        Recent reports give better insights
+                                    </li>
+                                    <li style="padding-left: 1.5rem; position: relative;">
+                                        <span style="position: absolute; left: 0;">→</span>
+                                        Include fasting status if applicable
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Security Notice -->
+                            <div class="card card-glass" style="margin-top: 1rem;">
+                                <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                                    <div style="font-size: 1.5rem;">🔒</div>
+                                    <div>
+                                        <h4 style="margin-bottom: 0.5rem; font-size: 0.95rem;">Your Data is Secure</h4>
+                                        <p
+                                            style="margin: 0; font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">
+                                            All data is encrypted and stored securely. We never share your health
+                                            information.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const healthIssueSelect = document.getElementById('health-issue');
+            const biomarkerFields = document.getElementById('biomarker-fields');
+            const additionalInfo = document.getElementById('additional-info');
+            const submitButton = document.getElementById('submit-biomarkers');
+            const resetButton = document.getElementById('reset-form');
+            const normalRangesCard = document.getElementById('normal-ranges-card');
+            const normalRangesContent = document.getElementById('normal-ranges-content');
+
+            // Biomarker configurations for different health issues
+            const biomarkerConfigs = {
+                diabetes: [
+                    { name: 'hba1c', label: 'HbA1c', unit: '%', min: 3, max: 20, normal: '4.0-5.6', description: 'Average blood sugar over 2-3 months' },
+                    { name: 'fasting_glucose', label: 'Fasting Glucose', unit: 'mg/dL', min: 50, max: 500, normal: '70-100', description: 'Blood sugar after fasting' },
+                    { name: 'insulin', label: 'Insulin', unit: 'µU/mL', min: 0, max: 100, normal: '2.6-24.9', description: 'Insulin hormone level' },
+                ],
+                thyroid: [
+                    { name: 'tsh', label: 'TSH', unit: 'mIU/L', min: 0, max: 20, normal: '0.4-4.0', description: 'Thyroid Stimulating Hormone' },
+                    { name: 't3', label: 'T3 (Total)', unit: 'ng/dL', min: 50, max: 300, normal: '80-200', description: 'Triiodothyronine' },
+                    { name: 't4', label: 'T4 (Total)', unit: 'µg/dL', min: 2, max: 20, normal: '4.5-12.5', description: 'Thyroxine' },
+                ],
+                cardiovascular: [
+                    { name: 'cholesterol', label: 'Total Cholesterol', unit: 'mg/dL', min: 100, max: 400, normal: '<200', description: 'Total cholesterol level' },
+                    { name: 'ldl', label: 'LDL Cholesterol', unit: 'mg/dL', min: 50, max: 300, normal: '<100', description: 'Bad cholesterol' },
+                    { name: 'hdl', label: 'HDL Cholesterol', unit: 'mg/dL', min: 20, max: 100, normal: '>40', description: 'Good cholesterol' },
+                    { name: 'triglycerides', label: 'Triglycerides', unit: 'mg/dL', min: 30, max: 500, normal: '<150', description: 'Blood fat levels' },
+                ],
+                liver: [
+                    { name: 'alt', label: 'ALT (SGPT)', unit: 'U/L', min: 0, max: 200, normal: '7-56', description: 'Alanine aminotransferase' },
+                    { name: 'ast', label: 'AST (SGOT)', unit: 'U/L', min: 0, max: 200, normal: '10-40', description: 'Aspartate aminotransferase' },
+                    { name: 'bilirubin', label: 'Total Bilirubin', unit: 'mg/dL', min: 0, max: 10, normal: '0.1-1.2', description: 'Liver waste product' },
+                ],
+                kidney: [
+                    { name: 'creatinine', label: 'Creatinine', unit: 'mg/dL', min: 0, max: 10, normal: '0.7-1.3', description: 'Kidney function marker' },
+                    { name: 'bun', label: 'BUN', unit: 'mg/dL', min: 0, max: 100, normal: '7-20', description: 'Blood Urea Nitrogen' },
+                    { name: 'gfr', label: 'eGFR', unit: 'mL/min/1.73m²', min: 0, max: 150, normal: '>60', description: 'Estimated Glomerular Filtration Rate' },
+                ],
+                lipid: [
+                    { name: 'total_cholesterol', label: 'Total Cholesterol', unit: 'mg/dL', min: 100, max: 400, normal: '<200', description: 'All cholesterol types' },
+                    { name: 'ldl', label: 'LDL', unit: 'mg/dL', min: 50, max: 300, normal: '<100', description: 'Low-density lipoprotein' },
+                    { name: 'hdl', label: 'HDL', unit: 'mg/dL', min: 20, max: 100, normal: '>40', description: 'High-density lipoprotein' },
+                    { name: 'triglycerides', label: 'Triglycerides', unit: 'mg/dL', min: 30, max: 500, normal: '<150', description: 'Fat in blood' },
+                    { name: 'vldl', label: 'VLDL', unit: 'mg/dL', min: 5, max: 100, normal: '2-30', description: 'Very low-density lipoprotein' },
+                ],
+            };
+
+            // Load biomarker fields based on health issue
+            healthIssueSelect.addEventListener('change', (e) => {
+                const healthIssue = e.target.value;
+
+                if (!healthIssue) {
+                    biomarkerFields.innerHTML = `
+                        <div style="text-align: center; padding: 3rem 1rem; background: var(--bg-glass); border-radius: var(--radius-lg); border: 2px dashed var(--border-color);">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">📋</div>
+                            <h4 style="margin-bottom: 0.5rem;">Select a Health Condition</h4>
+                            <p style="color: var(--text-muted); margin: 0;">
+                                Biomarker fields will appear here based on your selection
+                            </p>
+                        </div>
+                    `;
+                    additionalInfo.style.display = 'none';
+                    normalRangesCard.style.display = 'none';
+                    submitButton.disabled = true;
+                    return;
+                }
+
+                loadBiomarkerFields(healthIssue);
+                additionalInfo.style.display = 'block';
+                normalRangesCard.style.display = 'block';
+                updateNormalRanges(healthIssue);
+                submitButton.disabled = false;
+            });
+
+            function loadBiomarkerFields(healthIssue) {
+                const fields = biomarkerConfigs[healthIssue] || [];
+
+                biomarkerFields.innerHTML = fields.map(field => `
+                    <div class="form-group">
+                        <label class="form-label" for="${field.name}">
+                            ${field.label} 
+                            <span class="text-muted" style="font-weight: 400;">(${field.unit})</span>
+                            <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="number" 
+                            id="${field.name}" 
+                            name="${field.name}"
+                            class="form-input biomarker-input" 
+                            step="0.1"
+                            min="${field.min}"
+                            max="${field.max}"
+                            placeholder="Enter ${field.label}"
+                            required
+                        />
+                        <div class="form-helper">
+                            ${field.description} • Normal: ${field.normal} ${field.unit}
+                        </div>
+                    </div>
+                `).join('');
+
+                // Add validation listeners
+                const inputs = biomarkerFields.querySelectorAll('.biomarker-input');
+                inputs.forEach(input => {
+                    input.addEventListener('blur', () => validateBiomarkerInput(input));
+                    input.addEventListener('input', () => clearFieldError(input));
+                });
+            }
+
+            function updateNormalRanges(healthIssue) {
+                const fields = biomarkerConfigs[healthIssue] || [];
+
+                normalRangesContent.innerHTML = fields.map(field => `
+                    <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
+                        <div style="font-weight: 600; margin-bottom: 0.25rem;">${field.label}</div>
+                        <div style="color: var(--success-color); font-size: 0.9rem;">${field.normal} ${field.unit}</div>
+                    </div>
+                `).join('');
+            }
+
+            function validateBiomarkerInput(input) {
+                const value = parseFloat(input.value);
+                const min = parseFloat(input.min);
+                const max = parseFloat(input.max);
+
+                clearFieldError(input);
+
+                if (isNaN(value) || input.value.trim() === '') {
+                    return true; // Allow empty for now, required validation will catch it
+                }
+
+                if (value < min || value > max) {
+                    const confirmMsg = `Value ${value} seems unusual (expected range: ${min}-${max}). Please verify this is correct.`;
+                    if (!confirm(confirmMsg)) {
+                        input.focus();
+                        return false;
+                    }
+                }
+
+                return true;
+            }
+
+            // Reset form
+            resetButton.addEventListener('click', () => {
+                if (confirm('Are you sure you want to reset the form?')) {
+                    document.getElementById('biomarker-form').reset();
+                    healthIssueSelect.value = '';
+                    healthIssueSelect.dispatchEvent(new Event('change'));
+                    showToast('Form reset', 'info');
+                }
+            });
+
+            // Initialize biomarker form from main.js
+            initBiomarkerForm();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="MediPredict - AI-powered health screening tool for symptom analysis and biomarker evaluation. Not a diagnostic tool.">
+    <title>MediPredict - AI Health Screening Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">⚕</div>
+                MediPredict
+            </a>
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link active">Home</a></li>
+                <li><a href="/symptom-checker" class="nav-link">Symptom Checker</a></li>
+                <li><a href="/biomarker-form" class="nav-link">Lab Analysis</a></li>
+                <li><a href="/login" class="nav-link">Login</a></li>
+                <li><a href="/signup" class="btn btn-primary btn-small">Get Started</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="page-wrapper">
+        <section class="hero" style="padding: 150px 0 100px; text-align: center;">
+            <div class="container">
+                <div style="max-width: 900px; margin: 0 auto;">
+                    <div
+                        style="display: inline-block; background: rgba(102, 126, 234, 0.1); padding: 0.5rem 1.5rem; border-radius: 100px; margin-bottom: 2rem; border: 1px solid rgba(102, 126, 234, 0.3);">
+                        <span style="color: var(--primary-color); font-weight: 600;">⚡ AI-Powered Health
+                            Screening</span>
+                    </div>
+
+                    <h1 style="margin-bottom: 1.5rem; line-height: 1.1;">
+                        Your Health Insights,
+                        <span class="text-gradient">Powered by AI</span>
+                    </h1>
+
+                    <p
+                        style="font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 3rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+                        Get intelligent health screening through symptom analysis and biomarker evaluation.
+                        MediPredict helps you understand your health better.
+                    </p>
+
+                    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        <a href="/signup" class="btn btn-primary btn-large">
+                            Start Free Screening
+                            <span>→</span>
+                        </a>
+                        <a href="#features" class="btn btn-secondary btn-large">
+                            Learn More
+                            <span>↓</span>
+                        </a>
+                    </div>
+
+                    <div
+                        style="margin-top: 3rem; padding: 1.5rem; background: rgba(254, 202, 87, 0.1); border: 1px solid rgba(254, 202, 87, 0.3); border-radius: var(--radius-lg);">
+                        <p style="margin: 0; color: var(--warning-color); font-weight: 600;">
+                            ⚠️ Important: This is a screening tool, not a diagnostic platform. Always consult healthcare
+                            professionals for medical advice.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" style="padding: 100px 0; background: var(--bg-secondary);">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: 4rem;">
+                    <h2>Comprehensive Health Screening</h2>
+                    <p style="font-size: 1.125rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                        Advanced AI technology combined with medical expertise to provide you with actionable health
+                        insights
+                    </p>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="card card-glass">
+                        <div
+                            style="width: 60px; height: 60px; background: var(--primary-gradient); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 1.5rem;">
+                            🔍
+                        </div>
+                        <h3 class="card-title">Symptom Analysis</h3>
+                        <p>
+                            Answer questions about your symptoms and get AI-powered insights into possible conditions.
+                            Our rule-based engine analyzes symptom patterns using weighted matching algorithms.
+                        </p>
+                        <a href="/symptom-checker" class="btn btn-secondary" style="margin-top: 1rem; width: 100%;">
+                            Check Symptoms
+                        </a>
+                    </div>
+
+                    <div class="card card-glass">
+                        <div
+                            style="width: 60px; height: 60px; background: var(--success-gradient); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 1.5rem;">
+                            🧬
+                        </div>
+                        <h3 class="card-title">Biomarker Evaluation</h3>
+                        <p>
+                            Upload your lab reports for intelligent analysis. Our ML model evaluates biomarkers
+                            and provides personalized health recommendations based on medical guidelines.
+                        </p>
+                        <a href="/biomarker-form" class="btn btn-secondary" style="margin-top: 1rem; width: 100%;">
+                            Analyze Lab Report
+                        </a>
+                    </div>
+
+                    <div class="card card-glass">
+                        <div
+                            style="width: 60px; height: 60px; background: var(--warning-gradient); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 1.5rem;">
+                            📊
+                        </div>
+                        <h3 class="card-title">Detailed Reports</h3>
+                        <p>
+                            Get comprehensive reports with probability rankings, explanations, and next-step
+                            recommendations.
+                            Download and share reports with your healthcare provider.
+                        </p>
+                        <a href="/signup" class="btn btn-secondary" style="margin-top: 1rem; width: 100%;">
+                            Get Started
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section style="padding: 100px 0;">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: 4rem;">
+                    <h2>How It Works</h2>
+                    <p style="font-size: 1.125rem; color: var(--text-secondary);">
+                        Simple, secure, and scientifically-backed process
+                    </p>
+                </div>
+
+                <div class="grid grid-4">
+                    <div class="card text-center">
+                        <div
+                            style="width: 80px; height: 80px; background: var(--primary-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 800; margin: 0 auto 1.5rem; color: white;">
+                            1
+                        </div>
+                        <h4>Create Account</h4>
+                        <p>Sign up for free and create your secure health profile</p>
+                    </div>
+
+                    <div class="card text-center">
+                        <div
+                            style="width: 80px; height: 80px; background: var(--success-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 800; margin: 0 auto 1.5rem; color: white;">
+                            2
+                        </div>
+                        <h4>Input Data</h4>
+                        <p>Select symptoms or enter biomarker values from lab reports</p>
+                    </div>
+
+                    <div class="card text-center">
+                        <div
+                            style="width: 80px; height: 80px; background: var(--warning-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 800; margin: 0 auto 1.5rem; color: white;">
+                            3
+                        </div>
+                        <h4>AI Analysis</h4>
+                        <p>Our AI engines process your data using advanced algorithms</p>
+                    </div>
+
+                    <div class="card text-center">
+                        <div
+                            style="width: 80px; height: 80px; background: var(--secondary-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 800; margin: 0 auto 1.5rem; color: white;">
+                            4
+                        </div>
+                        <h4>Get Results</h4>
+                        <p>Receive detailed insights and personalized recommendations</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section style="padding: 100px 0; background: var(--bg-secondary);">
+            <div class="container">
+                <div class="grid grid-4">
+                    <div class="text-center card-glass" style="padding: 2rem; border-radius: var(--radius-lg);">
+                        <div
+                            style="font-size: 3.5rem; font-weight: 800; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                            10K+
+                        </div>
+                        <p style="color: var(--text-secondary); margin: 0; font-weight: 600;">Screenings Completed</p>
+                    </div>
+
+                    <div class="text-center card-glass" style="padding: 2rem; border-radius: var(--radius-lg);">
+                        <div
+                            style="font-size: 3.5rem; font-weight: 800; background: var(--success-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                            95%
+                        </div>
+                        <p style="color: var(--text-secondary); margin: 0; font-weight: 600;">User Satisfaction</p>
+                    </div>
+
+                    <div class="text-center card-glass" style="padding: 2rem; border-radius: var(--radius-lg);">
+                        <div
+                            style="font-size: 3.5rem; font-weight: 800; background: var(--warning-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                            24/7
+                        </div>
+                        <p style="color: var(--text-secondary); margin: 0; font-weight: 600;">Available Anytime</p>
+                    </div>
+
+                    <div class="text-center card-glass" style="padding: 2rem; border-radius: var(--radius-lg);">
+                        <div
+                            style="font-size: 3.5rem; font-weight: 800; background: var(--secondary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                            100%
+                        </div>
+                        <p style="color: var(--text-secondary); margin: 0; font-weight: 600;">Data Privacy</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section style="padding: 100px 0;">
+            <div class="container">
+                <div class="card" style="background: var(--primary-gradient); text-align: center; padding: 4rem 2rem;">
+                    <h2 style="color: white; margin-bottom: 1rem;">Ready to Start Your Health Journey?</h2>
+                    <p
+                        style="color: rgba(255, 255, 255, 0.9); font-size: 1.125rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                        Join thousands of users who trust MediPredict for intelligent health screening
+                    </p>
+                    <a href="/signup" class="btn btn-large" style="background: white; color: var(--primary-color);">
+                        Get Started Free
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer style="padding: 3rem 0; background: var(--bg-tertiary); border-top: 1px solid var(--border-color);">
+            <div class="container">
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+                    <div>
+                        <div class="logo" style="margin-bottom: 1rem;">
+                            <div class="logo-icon">⚕</div>
+                            MediPredict
+                        </div>
+                        <p style="color: var(--text-muted);">
+                            AI-powered health screening for everyone. Not a diagnostic tool.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4 style="margin-bottom: 1rem;">Quick Links</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 0.5rem;"><a href="/">Home</a></li>
+                            <li style="margin-bottom: 0.5rem;"><a href="/symptom-checker">Symptom Checker</a></li>
+                            <li style="margin-bottom: 0.5rem;"><a href="/biomarker-form">Lab Analysis</a></li>
+                            <li style="margin-bottom: 0.5rem;"><a href="/login">Login</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 style="margin-bottom: 1rem;">Legal</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 0.5rem;"><a href="#">Privacy Policy</a></li>
+                            <li style="margin-bottom: 0.5rem;"><a href="#">Terms of Service</a></li>
+                            <li style="margin-bottom: 0.5rem;"><a href="#">Disclaimer</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 style="margin-bottom: 1rem;">Contact</h4>
+                        <p style="color: var(--text-muted);">support@medipredict.com</p>
+                        <p style="color: var(--text-muted);">Available 24/7</p>
+                    </div>
+                </div>
+
+                <div
+                    style="text-align: center; padding-top: 2rem; border-top: 1px solid var(--border-color); color: var(--text-muted);">
+                    <p>© 2025 MediPredict. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+
+</html>

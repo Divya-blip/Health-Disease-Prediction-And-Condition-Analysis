@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your symptom analysis results from MediPredict">
+    <title>Symptom Results - MediPredict</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">⚕</div>
+                MediPredict
+            </a>
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/symptom-checker" class="nav-link">Symptom Checker</a></li>
+                <li><a href="/biomarker-form" class="nav-link">Lab Analysis</a></li>
+                <li><a href="/profile" class="nav-link">Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Results Content -->
+    <div class="page-wrapper">
+        <div class="content-wrapper">
+            <div class="container">
+                <!-- Header -->
+                <div class="text-center" style="margin-bottom: 3rem;">
+                    <div
+                        style="display: inline-block; background: rgba(102, 126, 234, 0.1); padding: 0.5rem 1.5rem; border-radius: 100px; margin-bottom: 1rem; border: 1px solid rgba(102, 126, 234, 0.3);">
+                        <span style="color: var(--primary-color); font-weight: 600;">🔍 Screening Complete</span>
+                    </div>
+                    <h1>Symptom Analysis Results</h1>
+                    <p style="font-size: 1.125rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto;">
+                        Based on your symptoms, here are the potential conditions ranked by likelihood
+                    </p>
+                </div>
+
+                <div style="max-width: 1200px; margin: 0 auto;">
+                    <!-- Important Medical Disclaimer -->
+                    <div class="alert alert-warning" style="margin-bottom: 2rem;">
+                        <span style="font-size: 1.5rem;">⚠️</span>
+                        <div>
+                            <strong>Medical Disclaimer:</strong> These results are screening suggestions only and NOT
+                            medical diagnoses. Always consult with a qualified healthcare professional for proper
+                            medical advice, diagnosis, and treatment.
+                        </div>
+                    </div>
+
+                    <div class="grid grid-3" style="align-items: start;">
+                        <!-- Top Predictions -->
+                        <div style="grid-column: span 2;">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Top 3 Possible Conditions</h3>
+                                    <p class="card-subtitle">Based on symptom pattern matching and medical databases</p>
+                                </div>
+
+                                <div id="results-container">
+                                    <!-- Will be populated by JavaScript -->
+                                    <div style="text-align: center; padding: 3rem;">
+                                        <div class="spinner"></div>
+                                        <p style="margin-top: 1rem; color: var(--text-secondary);">Analyzing symptoms...
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Matched Symptoms -->
+                            <div class="card" style="margin-top: 2rem;">
+                                <div class="card-header">
+                                    <h3 class="card-title">Your Symptoms</h3>
+                                    <p class="card-subtitle">Symptoms you reported</p>
+                                </div>
+
+                                <div id="symptoms-reported" class="grid grid-3">
+                                    <!-- Will be populated by JavaScript -->
+                                </div>
+                            </div>
+
+                            <!-- Recommended Next Steps -->
+                            <div class="card" style="margin-top: 2rem;">
+                                <div class="card-header">
+                                    <h3 class="card-title">Recommended Next Steps</h3>
+                                </div>
+
+                                <div id="recommended-actions">
+                                    <!-- Will be populated by JavaScript -->
+                                </div>
+
+                                <div
+                                    style="margin-top: 2rem; padding-top: 2rem; border-top: 2px solid var(--border-color);">
+                                    <h4 style="margin-bottom: 1rem;">Take Action</h4>
+                                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                        <a href="/symptom-checker" class="btn btn-primary">
+                                            <span>🔄</span>
+                                            Check Again
+                                        </a>
+                                        <a href="/biomarker-form" class="btn btn-secondary">
+                                            <span>🧬</span>
+                                            Upload Lab Report
+                                        </a>
+                                        <button id="download-results" class="btn btn-secondary">
+                                            <span>📥</span>
+                                            Download Results
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar -->
+                        <div>
+                            <!-- Overall Assessment -->
+                            <div class="card">
+                                <h4 style="margin-bottom: 1.5rem;">Overall Assessment</h4>
+
+                                <div style="text-align: center; margin-bottom: 2rem;">
+                                    <div id="risk-indicator"
+                                        style="width: 120px; height: 120px; margin: 0 auto; border-radius: 50%; background: var(--success-gradient); display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; box-shadow: var(--shadow-glow);">
+                                        <div style="font-size: 2.5rem; font-weight: 800;" id="confidence-score">15%
+                                        </div>
+                                        <div style="font-size: 0.8rem; opacity: 0.9;">Confidence</div>
+                                    </div>
+                                </div>
+
+                                <div id="risk-level"
+                                    style="padding: 1rem; background: rgba(79, 172, 254, 0.1); border-radius: var(--radius-md); text-align: center;">
+                                    <div style="font-weight: 700; color: var(--success-color); margin-bottom: 0.5rem;">
+                                        LOW CONCERN</div>
+                                    <p style="margin: 0; font-size: 0.85rem; color: var(--text-secondary);">
+                                        Symptoms suggest minor condition. Rest and monitor.
+                                    </p>
+                                </div>
+
+                                <div style="margin-top: 1.5rem; font-size: 0.875rem;">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                                        <span style="color: var(--text-muted);">Symptoms Analyzed</span>
+                                        <span style="font-weight: 600;" id="symptoms-count">0</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                                        <span style="color: var(--text-muted);">Conditions Evaluated</span>
+                                        <span style="font-weight: 600;" id="conditions-evaluated">50+</span>
+                                    </div>
+                                    <div style="display: flex; justify-space-between;">
+                                        <span style="color: var(--text-muted);">Analysis Date</span>
+                                        <span style="font-weight: 600;" id="analysis-timestamp">-</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- When to Seek Care -->
+                            <div class="card card-glass" style="margin-top: 1rem;">
+                                <h4 style="margin-bottom: 1rem; color: var(--danger-color);">🚨 Seek Immediate Care If:
+                                </h4>
+                                <ul
+                                    style="list-style: none; padding: 0; font-size: 0.875rem; color: var(--text-secondary);">
+                                    <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+                                        <span style="position: absolute; left: 0; color: var(--danger-color);">•</span>
+                                        Severe chest pain or pressure
+                                    </li>
+                                    <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+                                        <span style="position: absolute; left: 0; color: var(--danger-color);">•</span>
+                                        Difficulty breathing
+                                    </li>
+                                    <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+                                        <span style="position: absolute; left: 0; color: var(--danger-color);">•</span>
+                                        Sudden severe headache
+                                    </li>
+                                    <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+                                        <span style="position: absolute; left: 0; color: var(--danger-color);">•</span>
+                                        Confusion or altered consciousness
+                                    </li>
+                                    <li style="margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative;">
+                                        <span style="position: absolute; left: 0; color: var(--danger-color);">•</span>
+                                        Uncontrolled bleeding
+                                    </li>
+                                    <li style="padding-left: 1.5rem; position: relative;">
+                                        <span style="position: absolute; left: 0; color: var(--danger-color);">•</span>
+                                        Signs of stroke (FAST test)
+                                    </li>
+                                </ul>
+                                <div
+                                    style="margin-top: 1rem; padding: 0.75rem; background: rgba(255, 107, 107, 0.1); border-radius: var(--radius-sm); text-align: center;">
+                                    <strong style="color: var(--danger-color);">Call Emergency Services: 911</strong>
+                                </div>
+                            </div>
+
+                            <!-- Helpful Resources -->
+                            <div class="card card-glass" style="margin-top: 1rem;">
+                                <h4 style="margin-bottom: 1rem;">📚 Resources</h4>
+                                <div style="font-size: 0.875rem;">
+                                    <a href="#"
+                                        style="display: block; padding: 0.75rem; background: var(--bg-glass); border-radius: var(--radius-sm); margin-bottom: 0.5rem; transition: all var(--transition-base);">
+                                        <div style="font-weight: 600; margin-bottom: 0.25rem;">Find a Doctor</div>
+                                        <div style="color: var(--text-muted); font-size: 0.8rem;">Search for specialists
+                                            near you</div>
+                                    </a>
+                                    <a href="#"
+                                        style="display: block; padding: 0.75rem; background: var(--bg-glass); border-radius: var(--radius-sm); margin-bottom: 0.5rem;">
+                                        <div style="font-weight: 600; margin-bottom: 0.25rem;">Learn About Symptoms
+                                        </div>
+                                        <div style="color: var(--text-muted); font-size: 0.8rem;">Medical information
+                                            library</div>
+                                    </a>
+                                    <a href="#"
+                                        style="display: block; padding: 0.75rem; background: var(--bg-glass); border-radius: var(--radius-sm);">
+                                        <div style="font-weight: 600; margin-bottom: 0.25rem;">Health Tips</div>
+                                        <div style="color: var(--text-muted); font-size: 0.8rem;">General wellness
+                                            advice</div>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Feedback -->
+                            <div class="card card-glass" style="margin-top: 1rem;">
+                                <h4 style="margin-bottom: 1rem; font-size: 0.95rem;">Was this helpful?</h4>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <button class="btn btn-secondary" style="flex: 1; font-size: 0.875rem;"
+                                        onclick="showToast('Thank you for your feedback!', 'success')">
+                                        👍 Yes
+                                    </button>
+                                    <button class="btn btn-secondary" style="flex: 1; font-size: 0.875rem;"
+                                        onclick="showToast('We appreciate your feedback', 'info')">
+                                        👎 No
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mock data for demonstration
+            const mockResults = {
+                predictions: [
+                    {
+                        condition: 'Common Cold',
+                        probability: 0.15,
+                        explanation: 'Your symptoms of nasal congestion, sore throat, and fatigue are consistent with a common cold, a mild viral infection.',
+                        matched_symptoms: ['nasal_congestion', 'sore_throat', 'fatigue'],
+                        recommendation: 'Rest well, stay hydrated, and monitor your symptoms. If symptoms persist beyond 10 days or worsen, consult a doctor.'
+                    },
+                    {
+                        condition: 'Seasonal Allergies',
+                        probability: 0.12,
+                        explanation: 'Nasal congestion and fatigue can also indicate seasonal allergies, especially if symptoms are recurring or seasonal.',
+                        matched_symptoms: ['nasal_congestion', 'fatigue'],
+                        recommendation: 'Consider over-the-counter antihistamines and avoid known allergens. Consult a doctor if symptoms are severe.'
+                    },
+                    {
+                        condition: 'Upper Respiratory Infection',
+                        probability: 0.08,
+                        explanation: 'Combination of respiratory symptoms may suggest a mild upper respiratory tract infection.',
+                        matched_symptoms: ['sore_throat', 'nasal_congestion'],
+                        recommendation: 'Monitor your temperature, rest, and stay hydrated. Seek medical care if you develop a high fever or breathing difficulties.'
+                    }
+                ],
+                submitted_symptoms: ['nasal_congestion', 'sore_throat', 'fatigue', 'headache'],
+                analysis_timestamp: new Date().toISOString(),
+                max_probability: 0.15
+            };
+
+            // Try to load actual results from localStorage
+            const resultsData = localStorage.getItem('symptomResults');
+            const results = resultsData ? JSON.parse(resultsData) : mockResults;
+
+            // Display results
+            displayResults(results);
+
+            // Event listeners
+            document.getElementById('download-results').addEventListener('click', () => {
+                showToast('PDF download feature coming soon!', 'info');
+            });
+
+            function displayResults(results) {
+                const predictions = results.predictions || [];
+                const maxProb = results.max_probability || Math.max(...predictions.map(p => p.probability));
+
+                // Update confidence and risk level
+                const confidencePercent = Math.round(maxProb * 100);
+                document.getElementById('confidence-score').textContent = `${confidencePercent}%`;
+
+                const riskIndicator = document.getElementById('risk-indicator');
+                const riskLevel = document.getElementById('risk-level');
+
+                if (maxProb < 0.20) {
+                    riskIndicator.style.background = 'var(--success-gradient)';
+                    riskLevel.innerHTML = `
+                        <div style="font-weight: 700; color: var(--success-color); margin-bottom: 0.5rem;">LOW CONCERN</div>
+                        <p style="margin: 0; font-size: 0.85rem; color: var(--text-secondary);">
+                            Symptoms suggest minor condition. Rest, stay hydrated, and monitor your health.
+                        </p>
+                    `;
+                } else if (maxProb < 0.50) {
+                    riskIndicator.style.background = 'var(--warning-gradient)';
+                    riskLevel.innerHTML = `
+                        <div style="font-weight: 700; color: var(--warning-color); margin-bottom: 0.5rem;">MODERATE CONCERN</div>
+                        <p style="margin: 0; font-size: 0.85rem; color: var(--text-secondary);">
+                            Consider consulting with a healthcare provider for proper evaluation.
+                        </p>
+                    `;
+                } else {
+                    riskIndicator.style.background = 'var(--danger-gradient)';
+                    riskLevel.innerHTML = `
+                        <div style="font-weight: 700; color: var(--danger-color); margin-bottom: 0.5rem;">HIGH CONCERN</div>
+                        <p style="margin: 0; font-size: 0.85rem; color: var(--text-secondary);">
+                            Please consult a healthcare provider as soon as possible.
+                        </p>
+                    `;
+                }
+
+                // Update symptoms count
+                document.getElementById('symptoms-count').textContent = (results.submitted_symptoms || []).length;
+
+                // Update timestamp
+                const analysisDate = new Date(results.analysis_timestamp);
+                document.getElementById('analysis-timestamp').textContent =
+                    analysisDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+                // Display prediction cards
+                if (predictions.length === 0) {
+                    document.getElementById('results-container').innerHTML = `
+                        <div style="text-align: center; padding: 3rem;">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">🤔</div>
+                            <h3>No Strong Matches Found</h3>
+                            <p style="color: var(--text-secondary);">
+                                Based on your symptoms, we couldn't identify a strong pattern. This could mean your symptoms are very mild or uncommon.
+                                Consider consulting a healthcare professional if symptoms persist.
+                            </p>
+                        </div>
+                    `;
+                } else {
+                    const predictionsHTML = predictions.map((pred, index) => {
+                        const probability = pred.probability * 100;
+                        const probabilityColor = probability >= 50 ? 'var(--danger-color)' :
+                            probability >= 20 ? 'var(--warning-color)' : 'var(--success-color)';
+
+                        return `
+                            <div class="card card-glass" style="margin-bottom: 1.5rem; animation-delay: ${index * 0.1}s;" class="fade-in">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1.5rem;">
+                                    <div style="flex: 1;">
+                                        <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(102, 126, 234, 0.1); padding: 0.25rem 0.75rem; border-radius: 100px; font-size: 0.8rem; font-weight: 600; color: var(--primary-color); margin-bottom: 0.75rem;">
+                                            #${index + 1} Most Likely
+                                        </div>
+                                        <h3 style="margin-bottom: 0;">${pred.condition}</h3>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <div style="font-size: 2.5rem; font-weight: 800; color: ${probabilityColor}; line-height: 1;">
+                                            ${probability.toFixed(1)}%
+                                        </div>
+                                        <div style="font-size: 0.75rem; color: var(--text-muted);">Match</div>
+                                    </div>
+                                </div>
+
+                                <div style="margin-bottom: 1.5rem;">
+                                    <h4 style="font-size: 0.95rem; margin-bottom: 0.75rem;">Analysis</h4>
+                                    <p style="margin: 0; color: var(--text-secondary);">${pred.explanation}</p>
+                                </div>
+
+                                <div style="margin-bottom: 1.5rem;">
+                                    <h4 style="font-size: 0.95rem; margin-bottom: 0.75rem;">Matched Symptoms</h4>
+                                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                                        ${(pred.matched_symptoms || []).map(symptom => `
+                                            <span style="padding: 0.375rem 0.75rem; background: var(--bg-glass); border: 1px solid var(--border-color); border-radius: 100px; font-size: 0.85rem;">
+                                                ✓ ${formatSymptomName(symptom)}
+                                            </span>
+                                        `).join('')}
+                                    </div>
+                                </div>
+
+                                <div style="padding: 1rem; background: rgba(102, 126, 234, 0.05); border-left: 3px solid var(--primary-color); border-radius: var(--radius-sm);">
+                                    <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem;">💡 Recommendation</h4>
+                                    <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">${pred.recommendation}</p>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    document.getElementById('results-container').innerHTML = predictionsHTML;
+                }
+
+                // Display submitted symptoms
+                const symptomsHTML = (results.submitted_symptoms || []).map(symptom => `
+                    <div style="padding: 0.75rem; background: var(--bg-glass); border-radius: var(--radius-md); text-align: center;">
+                        <span style="color: var(--primary-color); font-weight: 600;">✓</span>
+                        <div style="font-size: 0.875rem; margin-top: 0.25rem;">${formatSymptomName(symptom)}</div>
+                    </div>
+                `).join('');
+                document.getElementById('symptoms-reported').innerHTML = symptomsHTML;
+
+                // Display recommended actions based on max probability
+                let actionsHTML;
+                if (maxProb < 0.20) {
+                    actionsHTML = `
+                        <div style="display: flex; gap: 1rem; margin-bottom: 1rem; padding: 1rem; background: rgba(79, 172, 254, 0.05); border-radius: var(--radius-md);">
+                            <div style="flex-shrink: 0; font-size: 2rem;">💤</div>
+                            <div>
+                                <h4 style="margin-bottom: 0.5rem;">Rest and Monitor</h4>
+                                <p style="margin: 0; color: var(--text-secondary);">Your symptoms appear mild. Get adequate rest, stay hydrated, and monitor for any changes.</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 1rem; padding: 1rem; background: rgba(79, 172, 254, 0.05); border-radius: var(--radius-md);">
+                            <div style="flex-shrink: 0; font-size: 2rem;">💊</div>
+                            <div>
+                                <h4 style="margin-bottom: 0.5rem;">Over-the-Counter Relief</h4>
+                                <p style="margin: 0; color: var(--text-secondary);">Consider appropriate OTC medications if needed. Follow package directions carefully.</p>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    actionsHTML = `
+                        <div style="display: flex; gap: 1rem; margin-bottom: 1rem; padding: 1rem; background: rgba(254, 202, 87, 0.1); border-radius: var(--radius-md); border: 1px solid rgba(254, 202, 87, 0.3);">
+                            <div style="flex-shrink: 0; font-size: 2rem;">👨‍⚕️</div>
+                            <div>
+                                <h4 style="margin-bottom: 0.5rem;">Consult a Healthcare Provider</h4>
+                                <p style="margin: 0; color: var(--text-secondary);">Based on your symptoms, we recommend scheduling an appointment with a healthcare professional for proper evaluation and treatment.</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 1rem; padding: 1rem; background: rgba(254, 202, 87, 0.1); border-radius: var(--radius-md); border: 1px solid rgba(254, 202, 87, 0.3);">
+                            <div style="flex-shrink: 0; font-size: 2rem;">🔬</div>
+                            <div>
+                                <h4 style="margin-bottom: 0.5rem;">Consider Lab Tests</h4>
+                                <p style="margin: 0; color: var(--text-secondary);">Your doctor may recommend specific tests to confirm the diagnosis. Don't hesitate to ask questions.</p>
+                            </div>
+                        </div>
+                    `;
+                }
+                document.getElementById('recommended-actions').innerHTML = actionsHTML;
+            }
+
+            function formatSymptomName(symptom) {
+                return symptom.split('_').map(word =>
+                    word.charAt(0).toUpperCase() + word.slice(1)
+                ).join(' ');
+            }
+        });
+    </script>
+</body>
+
+</html>
